@@ -1,8 +1,13 @@
 # Changelog
 
-Todos los cambios notables de ShieldScan se documentan en este archivo.
+Todos los cambios notables del Diagnóstico de Seguridad con IA (motor ShieldScan) se documentan en este archivo.
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## [1.1.1] — 2026-12-04
+
+### Cambiado
+- El nombre principal pasa a ser **"Diagnóstico de Seguridad con IA"** (el mismo que cibershield.io); **ShieldScan** queda como nombre del motor/metodología técnica, no como marca principal
 
 ## [1.1.0] — 2026-12-04
 
@@ -25,6 +30,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 ### Cambiado
 - `.gitignore`: permite la edición comunitaria y sigue bloqueando credenciales, backend y datos de clientes
 - `LICENSE`: la licencia MIT ahora cubre también el código de la edición comunitaria
+- `npm start` sin descargas externas (usa `python3`); `npx serve` queda como `npm run start:serve`
 
 ## [1.0.0] — 2026-03-12
 

@@ -1,6 +1,6 @@
-# Cómo contribuir a ShieldScan
+# Cómo contribuir al Diagnóstico de Seguridad con IA
 
-¡Gracias por tu interés! ShieldScan es una metodología abierta de autodiagnóstico de ciberseguridad para PyMEs. No hace falta programar para aportar: la mayoría de las mejoras son de **criterio de seguridad**, no de código.
+¡Gracias por tu interés! El Diagnóstico de Seguridad con IA (motor ShieldScan) es una metodología abierta de autodiagnóstico de ciberseguridad para PyMEs. No hace falta programar para aportar: la mayoría de las mejoras son de **criterio de seguridad**, no de código.
 
 ## Qué aportes buscamos
 

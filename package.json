@@ -1,8 +1,8 @@
 {
-  "name": "shieldscan-community",
-  "version": "1.1.0",
+  "name": "diagnostico-seguridad-ia-community",
+  "version": "1.1.1",
   "private": true,
-  "description": "ShieldScan — autodiagnóstico de ciberseguridad para PyMEs (edición comunitaria)",
+  "description": "Diagnóstico de Seguridad con IA — autodiagnóstico de ciberseguridad para PyMEs (edición comunitaria, motor ShieldScan)",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.js",

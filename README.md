@@ -2,8 +2,8 @@
   <img src="https://github.com/user-attachments/assets/21eb807a-306d-4eb5-906b-8ef54d8f5d48" alt="CiberShield" width="700"/>
 </p>
 
-<h1 align="center">ShieldScan</h1>
-<h3 align="center">Motor de Diagnóstico de Ciberseguridad con IA para PyMEs Argentinas</h3>
+<h1 align="center">Diagnóstico de Seguridad con IA</h1>
+<h3 align="center">Motor ShieldScan · CiberShield — PyMEs Argentinas</h3>
 
 <p align="center">
   <a href="https://cibershield.io"><img src="https://img.shields.io/badge/Web-cibershield.io-00aaff?style=flat-square&logo=google-chrome&logoColor=white" alt="Website"/></a>
@@ -23,9 +23,9 @@
 
 ---
 
-## Qué es ShieldScan
+## Qué es el Diagnóstico de Seguridad con IA
 
-ShieldScan es el motor de assessment automatizado de **CiberShield**, diseñado para evaluar la madurez de ciberseguridad de pequeñas y medianas empresas argentinas.
+El **Diagnóstico de Seguridad con IA** (nombre interno del motor: **ShieldScan**) es el assessment automatizado de **CiberShield**, diseñado para evaluar la madurez de ciberseguridad de pequeñas y medianas empresas argentinas.
 
 Combina un cuestionario de autoevaluación ponderado con análisis ejecutivo generado por inteligencia artificial, calibrado por **sector**, **tamaño de empresa** y **región geográfica**.
 
@@ -55,7 +55,7 @@ En cibershield.io esta herramienta se llama **"Diagnóstico de Seguridad con IA"
 - La fuente única de preguntas, pesos y mapeos es [`public/questions.json`](public/questions.json)
 - El cálculo ([`public/scoring.js`](public/scoring.js)) implementa la fórmula de [`docs/scoring-engine.md`](docs/scoring-engine.md) y está cubierto por tests
 
-| | Edición comunitaria (este repo) | ShieldScan en cibershield.io |
+| | Edición comunitaria (este repo) | Diagnóstico de Seguridad con IA en cibershield.io |
 |---|:---:|:---:|
 | 24 preguntas y scoring | ✅ | ✅ |
 | Prioridades de mejora | ✅ | ✅ |
@@ -296,4 +296,4 @@ CiberShield implementa en su propia infraestructura los mismos controles que rec
 
 ---
 
-> **Nota:** Este repositorio publica la metodología de ShieldScan y una edición comunitaria funcional bajo licencia MIT. Las referencias a NIST CSF, ISO 27001 y COBIT se usan con fines de alineamiento y no implican certificación. El backend de producción de cibershield.io, el análisis con IA, los system prompts y las configuraciones de seguridad son propiedad privada de CiberShield y no se publican en este repositorio.
+> **Nota:** Este repositorio publica la metodología del Diagnóstico de Seguridad con IA (motor ShieldScan) y una edición comunitaria funcional bajo licencia MIT. Las referencias a NIST CSF, ISO 27001 y COBIT se usan con fines de alineamiento y no implican certificación. El backend de producción de cibershield.io, el análisis con IA, los system prompts y las configuraciones de seguridad son propiedad privada de CiberShield y no se publican en este repositorio.
