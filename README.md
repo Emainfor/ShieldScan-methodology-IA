@@ -1,5 +1,4 @@
-  <p align="center">
- <p align="center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/21eb807a-306d-4eb5-906b-8ef54d8f5d48" alt="CiberShield" width="700"/>
 </p>
 
@@ -19,7 +18,7 @@
 
 <p align="center">
   <b>24 preguntas · 6 dominios · Score 0–100 · Análisis ejecutivo con IA</b><br/>
-  <sub>Gratuito · Sin registro · 5 minutos · <a href="https://cibershield.io/#assessment">Hacé el diagnóstico →</a></sub>
+  <sub>Gratuito · Sin registro · 5 minutos · <a href="https://cibershield.io/#assessment">Hacé el diagnóstico →</a> · <a href="#edición-comunitaria">Edición comunitaria (código abierto)</a> · <a href="#cómo-contribuir">Cómo contribuir</a></sub>
 </p>
 
 ---
@@ -44,6 +43,37 @@ El assessment evalúa 6 dominios críticos de seguridad mapeados directamente a 
 | Privacidad | Cero trackers de terceros |
 | Cumplimiento | Ley 25.326 · AAIP Registrado |
 | Duración | < 5 minutos |
+
+---
+
+## Edición Comunitaria
+
+Este repositorio incluye una **versión funcional y abierta** del cuestionario en [`public/`](public/): las 24 preguntas, el motor de scoring y un informe con prioridades de mejora.
+
+- Se ejecuta **100% en el navegador**: no envía ni guarda datos
+- **Sin dependencias**, sin trackers, sin CDNs
+- La fuente única de preguntas, pesos y mapeos es [`public/questions.json`](public/questions.json)
+- El cálculo ([`public/scoring.js`](public/scoring.js)) implementa la fórmula de [`docs/scoring-engine.md`](docs/scoring-engine.md) y está cubierto por tests
+
+| | Edición comunitaria (este repo) | ShieldScan en cibershield.io |
+|---|:---:|:---:|
+| 24 preguntas y scoring | ✅ | ✅ |
+| Prioridades de mejora | ✅ | ✅ |
+| Análisis ejecutivo con IA por sector y región | — | ✅ |
+| Informe por email | — | ✅ |
+
+### Probarla localmente
+
+```bash
+git clone https://github.com/Emainfor/ShieldScan-methodology-IA.git
+cd ShieldScan-methodology-IA
+npm start        # o: python3 -m http.server --directory public
+npm test         # tests del motor de scoring
+```
+
+### Publicarla en Cloudflare
+
+El repo incluye [`wrangler.jsonc`](wrangler.jsonc) apuntando a `public/`. Con el proyecto conectado a Cloudflare Workers, cada push a `main` la despliega con `npx wrangler deploy`. Las cabeceras de seguridad están en [`public/_headers`](public/_headers).
 
 ---
 
@@ -73,11 +103,11 @@ Cada dominio se alinea con controles específicos de tres frameworks internacion
 
 | Dominio | NIST CSF 2.0 | ISO 27001:2022 | COBIT 2019 |
 |---------|-------------|----------------|------------|
-| **Control de Accesos** | PR.AA-01 a AA-06 | A.5.15-17, A.8.2-8.5 | DSS05.04-05, APO13.01 |
-| **Copias de Seguridad** | PR.DS, RC.RP-01 a RP-06 | A.8.13, A.5.29-30 | DSS04.07-08, BAI09.03 |
+| **Control de Accesos** | PR.AA-01, AA-03, AA-05 | A.5.15-17, A.8.2-8.5 | DSS05.04-05, APO13.01 |
+| **Copias de Seguridad** | PR.DS-11, RC.RP-03 | A.8.13, A.5.29-30 | DSS04.07-08, BAI09.03 |
 | **Seguridad de Red** | PR.IR-01, DE.CM | A.8.20-23 | DSS05.02-03, DSS05.07 |
 | **Actualizaciones** | ID.RA, PR.PS-01 | A.8.7-9 | DSS05.01, BAI06.01 |
-| **Protección de Datos** | PR.DS, GV.PO, ID.AM | A.5.33-34, A.8.10-12 | APO01.06, DSS05.06 |
+| **Protección de Datos** | PR.DS, GV.PO, ID.AM | A.5.33-34, A.8.24 | APO01.06, DSS05.06 |
 | **Concientización** | PR.AT-01/02, GV.RR | A.6.3, A.5.4, A.6.8 | APO07.03-04, DSS05.01 |
 
 > **Ley 25.326** — Abordada específicamente en el dominio "Protección de Datos" (preguntas d1-d4), evaluando mapeo de datos personales, políticas de privacidad, cifrado y respuesta ante brechas, conforme a los Artículos 5, 6, 9 y 12 y la Disposición AAIP 47/2018.
@@ -92,15 +122,15 @@ Cada dominio se alinea con controles específicos de tres frameworks internacion
 | a1 | ¿Contraseñas únicas por sistema? | 2 | PR.AA-01 | A.5.17 | DSS05.04 |
 | a2 | ¿MFA en correo y sistemas críticos? | **3** | PR.AA-03 | A.8.5 | DSS05.04 |
 | a3 | ¿Proceso formal de revocación de accesos? | 2 | PR.AA-05 | A.5.18 | DSS05.04 |
-| a4 | ¿Principio de mínimo privilegio? | 2 | PR.AA-06 | A.8.3 | DSS05.04 |
+| a4 | ¿Principio de mínimo privilegio? | 2 | PR.AA-05 | A.8.3 | DSS05.04 |
 
 ### Dominio 2 — Copias de Seguridad
 | ID | Pregunta | Peso | NIST | ISO | COBIT |
 |----|----------|:----:|------|-----|-------|
-| b1 | ¿Backups automáticos y periódicos? | **3** | PR.DS-01 | A.8.13 | DSS04.07 |
-| b2 | ¿Backups en ubicación separada? | **3** | RC.RP-02 | A.8.13 | DSS04.07 |
-| b3 | ¿Pruebas de restauración? | 2 | RC.RP-04 | A.5.29 | DSS04.08 |
-| b4 | ¿Backups anti-ransomware (offline/inmutable)? | 2 | RC.RP-03 | A.5.30 | DSS04.07 |
+| b1 | ¿Backups automáticos y periódicos? | **3** | PR.DS-11 | A.8.13 | DSS04.07 |
+| b2 | ¿Backups en ubicación separada? | **3** | PR.DS-11 | A.8.13 | DSS04.07 |
+| b3 | ¿Pruebas de restauración? | 2 | PR.DS-11 · RC.RP-03 | A.5.29 | DSS04.08 |
+| b4 | ¿Backups anti-ransomware (offline/inmutable)? | 2 | PR.DS-11 | A.5.30 | DSS04.07 |
 
 ### Dominio 3 — Seguridad de Red
 | ID | Pregunta | Peso | NIST | ISO | COBIT |
@@ -123,7 +153,7 @@ Cada dominio se alinea con controles específicos de tres frameworks internacion
 |----|----------|:----:|------|-----|-------|
 | d1 | ¿Mapeo de datos personales almacenados? | **3** | ID.AM-07 | A.5.33 | APO01.06 |
 | d2 | ¿Política de privacidad y aviso Ley 25.326? | 2 | GV.PO-01 | A.5.34 | DSS06.06 |
-| d3 | ¿Datos sensibles cifrados (reposo y tránsito)? | 2 | PR.DS-01 | A.8.10 | DSS05.06 |
+| d3 | ¿Datos sensibles cifrados (reposo y tránsito)? | 2 | PR.DS-01 · PR.DS-02 | A.8.24 | DSS05.06 |
 | d4 | ¿Plan de respuesta ante brecha de datos? | 2 | RS.MA-01 | A.5.26 | DSS02.01 |
 
 ### Dominio 6 — Concientización
@@ -132,7 +162,7 @@ Cada dominio se alinea con controles específicos de tres frameworks internacion
 | c1 | ¿Capacitación anti-phishing al personal? | 2 | PR.AT-01 | A.6.3 | APO07.03 |
 | c2 | ¿Política de seguridad documentada? | 1 | GV.PO-01 | A.5.1 | APO01.03 |
 | c3 | ¿Saben qué hacer ante un compromiso? | 2 | RS.CO-02 | A.6.8 | DSS02.01 |
-| c4 | ¿Políticas BYOD para dispositivos personales? | 1 | PR.AA-06 | A.8.1 | DSS05.03 |
+| c4 | ¿Políticas BYOD para dispositivos personales? | 1 | PR.AA-05 ⚠️ | A.8.1 | DSS05.03 |
 
 > **Peso 3 (Crítico)** se asigna a: MFA (a2), backups automáticos (b1), backups externos (b2), antivirus/EDR (p2), y mapeo de datos (d1). Si una empresa responde "No" en las 5, está en **riesgo crítico inmediato**.
 
@@ -223,6 +253,20 @@ CiberShield implementa en su propia infraestructura los mismos controles que rec
 
 ---
 
+## Cómo contribuir
+
+¿Trabajás en seguridad, consultoría IT o con PyMEs? Tu mirada suma. No hace falta programar:
+
+- 🧭 Revisar el mapeo a NIST CSF 2.0, ISO 27001:2022 o COBIT 2019
+- ❓ Mejorar la redacción de preguntas o proponer controles nuevos
+- 📚 Aportar fuentes verificables para las afirmaciones de riesgo
+- 🌐 Traducir al inglés o portugués
+- 💻 Mejorar la edición comunitaria (accesibilidad, exportación, tests)
+
+👉 [Guía de contribución](CONTRIBUTING.md) · [Abrir un issue](https://github.com/Emainfor/ShieldScan-methodology-IA/issues/new/choose)
+
+---
+
 ## Sobre CiberShield
 
 **CiberShield** es una consultoría de ciberseguridad especializada en PyMEs argentinas, fundada por **Emanuel Pereyra**, Técnico en Seguridad Informática con título oficial del Ministerio de Educación.
@@ -252,4 +296,4 @@ CiberShield implementa en su propia infraestructura los mismos controles que rec
 
 ---
 
-> **Nota:** Este repositorio documenta la metodología de ShieldScan con fines de transparencia y posicionamiento profesional. Las referencias a NIST CSF, ISO 27001 y COBIT se usan con fines de alineamiento y no implican certificación. El código fuente, system prompts y configuraciones de seguridad de la implementación son propiedad privada de CiberShield y no se publican en este repositorio.
+> **Nota:** Este repositorio publica la metodología de ShieldScan y una edición comunitaria funcional bajo licencia MIT. Las referencias a NIST CSF, ISO 27001 y COBIT se usan con fines de alineamiento y no implican certificación. El backend de producción de cibershield.io, el análisis con IA, los system prompts y las configuraciones de seguridad son propiedad privada de CiberShield y no se publican en este repositorio.
