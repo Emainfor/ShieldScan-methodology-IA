@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShieldScan — Edición Comunitaria</title>
+  <meta name="description" content="Autodiagnóstico de ciberseguridad para PyMEs: 24 preguntas, 6 dominios, mapeado a NIST CSF 2.0, ISO 27001:2022 y COBIT 2019. Todo se calcula en tu navegador.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="scoring.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>🛡 ShieldScan <span class="tag">Edición Comunitaria</span></h1>
+      <p class="sub">24 preguntas · 6 dominios · Score 0–100 · NIST CSF 2.0 · ISO 27001:2022 · COBIT 2019</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="intro" class="card">
+      <h2>Autodiagnóstico de ciberseguridad para PyMEs</h2>
+      <p>Respondé cada pregunta con <strong>Sí</strong>, <strong>Parcial</strong> o <strong>No</strong>. El resultado se calcula en tu navegador: <strong>no se envía ni se guarda ningún dato</strong>.</p>
+      <p class="muted">Herramienta orientativa. No reemplaza una auditoría ni implica certificación en ningún marco.</p>
+      <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+      <p id="progress-text" class="muted">0 de 24 respondidas</p>
+    </section>
+
+    <form id="assessment" novalidate></form>
+
+    <div class="actions">
+      <button type="button" id="btn-calc" class="primary">Ver resultado</button>
+      <button type="button" id="btn-reset" class="ghost">Empezar de nuevo</button>
+    </div>
+    <p id="form-error" class="error" role="alert" hidden></p>
+
+    <section id="results" class="card" hidden>
+      <h2>Resultado</h2>
+      <div class="score-box">
+        <div id="score" class="score">0</div>
+        <div>
+          <div id="level" class="level">—</div>
+          <div id="risk" class="muted"></div>
+          <div id="action" class="muted"></div>
+        </div>
+      </div>
+
+      <h3>Por dominio</h3>
+      <ul id="domain-list" class="domains"></ul>
+
+      <h3>Qué mejorar primero</h3>
+      <ol id="gap-list" class="gaps"></ol>
+
+      <div class="actions">
+        <button type="button" id="btn-print" class="ghost">Imprimir / guardar PDF</button>
+        <button type="button" id="btn-json" class="ghost">Descargar respuestas (JSON)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Metodología abierta: <a href="https://github.com/Emainfor/ShieldScan-methodology-IA" rel="noopener">GitHub</a> ·
+       Versión completa con análisis por IA: <a href="https://cibershield.io/#assessment" rel="noopener">cibershield.io</a></p>
+    <p class="muted">© 2026 CiberShield · Licencia MIT</p>
+  </footer>
+</body>
+</html>

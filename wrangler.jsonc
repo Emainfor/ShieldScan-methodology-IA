@@ -1,0 +1,9 @@
+{
+  // Despliegue de la edición comunitaria en Cloudflare Workers (solo archivos estáticos).
+  // Si tu proyecto en Cloudflare tiene otro nombre, cambialo acá.
+  "name": "shieldscan-community",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
