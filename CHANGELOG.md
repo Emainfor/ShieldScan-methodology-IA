@@ -8,6 +8,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ### Cambiado
 - El nombre principal pasa a ser **"Diagnóstico de Seguridad con IA"** (el mismo que cibershield.io); **ShieldScan** queda como nombre del motor/metodología técnica, no como marca principal
+- `wrangler.jsonc`: nombre del Worker corregido a `shieldscan-methodology-ia` (el real, confirmado por Cloudflare) y se agregó `observability.enabled: false` pedido por Cloudflare para mantener el dashboard sincronizado
 
 ## [1.1.0] — 2026-12-04
 

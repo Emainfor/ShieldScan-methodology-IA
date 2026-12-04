@@ -1,9 +1,13 @@
 {
-  // Despliegue de la edición comunitaria en Cloudflare Workers (solo archivos estáticos).
-  // Si tu proyecto en Cloudflare tiene otro nombre, cambialo acá.
-  "name": "shieldscan-community",
+  // Despliegue del Diagnóstico de Seguridad con IA (edición comunitaria) en Cloudflare Workers.
+  // Nombre real confirmado por el bot de Cloudflare en el PR #1 (Workers Builds: shieldscan-methodology-ia).
+  "name": "shieldscan-methodology-ia",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
+  },
+  // Pedido por Cloudflare para mantener el dashboard sincronizado con el repo.
+  "observability": {
+    "enabled": false
   }
 }
