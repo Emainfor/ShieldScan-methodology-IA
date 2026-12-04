@@ -8,6 +8,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ### Agregado
 - **Edición comunitaria** funcional en `public/`: cuestionario, motor de scoring y prioridades de mejora, 100% en el navegador
+- Nombre sincronizado con cibershield.io: "Diagnóstico de Seguridad con IA", aclarando que esta edición no incluye el análisis ejecutivo con IA de la versión completa
 - `public/questions.json` como fuente única de preguntas, pesos, mapeos y recomendaciones
 - Tests del motor de scoring (`npm test`) y GitHub Action que los corre en cada PR
 - `wrangler.jsonc` y `public/_headers` para publicar en Cloudflare con cabeceras de seguridad

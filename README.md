@@ -18,7 +18,7 @@
 
 <p align="center">
   <b>24 preguntas · 6 dominios · Score 0–100 · Análisis ejecutivo con IA</b><br/>
-  <sub>Gratuito · Sin registro · 5 minutos · <a href="https://cibershield.io/#assessment">Hacé el diagnóstico →</a> · <a href="#edición-comunitaria">Edición comunitaria (código abierto)</a> · <a href="#cómo-contribuir">Cómo contribuir</a></sub>
+  <sub>Gratuito · Sin registro · 5 minutos · <a href="https://cibershield.io/#assessment">Iniciar Diagnóstico →</a> · <a href="#edición-comunitaria">Edición comunitaria (código abierto)</a> · <a href="#cómo-contribuir">Cómo contribuir</a></sub>
 </p>
 
 ---
@@ -48,7 +48,7 @@ El assessment evalúa 6 dominios críticos de seguridad mapeados directamente a 
 
 ## Edición Comunitaria
 
-Este repositorio incluye una **versión funcional y abierta** del cuestionario en [`public/`](public/): las 24 preguntas, el motor de scoring y un informe con prioridades de mejora.
+En cibershield.io esta herramienta se llama **"Diagnóstico de Seguridad con IA"**. Este repositorio incluye una **versión funcional y abierta** del mismo cuestionario en [`public/`](public/): las 24 preguntas, el motor de scoring y un informe con prioridades de mejora — sin el análisis ejecutivo generado por IA, que sigue siendo parte de la versión completa.
 
 - Se ejecuta **100% en el navegador**: no envía ni guarda datos
 - **Sin dependencias**, sin trackers, sin CDNs
