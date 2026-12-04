@@ -67,7 +67,7 @@ En cibershield.io esta herramienta se llama **"Diagnóstico de Seguridad con IA"
 ```bash
 git clone https://github.com/Emainfor/ShieldScan-methodology-IA.git
 cd ShieldScan-methodology-IA
-npm start        # o: python3 -m http.server --directory public
+npm start        # sin descargas externas (usa python3); alternativa: npm run start:serve
 npm test         # tests del motor de scoring
 ```
 

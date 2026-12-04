@@ -43,7 +43,7 @@ Podés editar cualquier archivo directo desde GitHub (ícono del lápiz ✏️).
 ## Probar la edición comunitaria en tu computadora
 
 ```bash
-npm start            # o: python3 -m http.server --directory public
+npm start            # sin descargas externas (usa python3); si no tenés python3: npm run start:serve
 ```
 
 Abrí `http://localhost:3000` (o el puerto que indique). Abrir `index.html` con doble clic no funciona porque el navegador bloquea la carga de `questions.json`.

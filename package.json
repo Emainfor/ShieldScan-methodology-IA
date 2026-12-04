@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "start": "npx --yes serve public"
+    "start": "python3 -m http.server 8000 --directory public",
+    "start:serve": "npx --yes serve public"
   },
   "engines": {
     "node": ">=18"
