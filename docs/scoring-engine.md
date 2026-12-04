@@ -29,21 +29,23 @@ Media aritmética de los 6 dominios. No se aplica ponderación adicional entre d
 
 ### Distribución de Pesos por Dominio
 
-| Dominio | Preguntas | Peso Máximo | % del Score Ideal |
+| Dominio | Preguntas | Peso Máximo | Peso en el Score Global |
 |---------|:---------:|:-----------:|:-----------------:|
-| Control de Accesos | 4 | 9 | 18.4% |
-| Copias de Seguridad | 4 | 10 | 20.4% |
-| Seguridad de Red | 4 | 7 | 14.3% |
-| Actualizaciones | 4 | 8 | 16.3% |
-| Protección de Datos | 4 | 9 | 18.4% |
-| Concientización | 4 | 6 | 12.2% |
+| Control de Accesos | 4 | 9 | 16,7% |
+| Copias de Seguridad | 4 | 10 | 16,7% |
+| Seguridad de Red | 4 | 7 | 16,7% |
+| Actualizaciones | 4 | 8 | 16,7% |
+| Protección de Datos | 4 | 9 | 16,7% |
+| Concientización | 4 | 6 | 16,7% |
 | **Total** | **24** | **49** | **100%** |
+
+> Cada dominio pesa lo mismo en el score global (1/6). El peso máximo solo influye **dentro** de cada dominio.
 
 ### Justificación de Pesos Críticos (Peso 3)
 
 | ID | Pregunta | Por qué peso 3 |
 |----|----------|----------------|
-| a2 | MFA activo | El 80% de las brechas involucran credenciales comprometidas. MFA es la defensa más efectiva con menor costo |
+| a2 | MFA activo | Las credenciales robadas o débiles son uno de los vectores de acceso inicial más frecuentes. MFA es el control de menor costo con mayor impacto *(fuente pendiente — ver CONTRIBUTING)* |
 | b1 | Backups automáticos | Sin backups, un ransomware puede destruir toda la información del negocio irreversiblemente |
 | b2 | Backups externos | Backups locales se encriptan junto con el resto. Solo los externos sobreviven un ataque |
 | p2 | Antivirus/EDR | Primera línea de defensa contra malware. Sin esto, cualquier amenaza entra sin resistencia |
@@ -53,7 +55,7 @@ Media aritmética de los 6 dominios. No se aplica ponderación adicional entre d
 
 | Score | Nivel | Clasificación | Indicador de Riesgo |
 |:-----:|-------|---------------|---------------------|
-| 0–30 | **INICIAL** | Controles mínimos o inexistentes | El 60% de las PyMEs en este nivel que sufren un incidente cierran en 6 meses |
+| 0–30 | **INICIAL** | Controles mínimos o inexistentes | Un incidente serio puede afectar la continuidad del negocio |
 | 31–55 | **EN DESARROLLO** | Controles básicos sin consistencia | Vulnerabilidades conocidas sin mitigar. Un atacante con herramientas básicas puede comprometer |
 | 56–75 | **GESTIONADO** | Controles implementados, mejorables | Postura defendible pero sin formalización. Riesgo de regresión sin procesos documentados |
 | 76–100 | **OPTIMIZADO** | Postura sólida para contexto PyME | Riesgo residual bajo. Foco en mejora continua y adaptación a nuevas amenazas |

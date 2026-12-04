@@ -4,6 +4,28 @@ Todos los cambios notables de ShieldScan se documentan en este archivo.
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.1.0] — 2026-12-04
+
+### Agregado
+- **Edición comunitaria** funcional en `public/`: cuestionario, motor de scoring y prioridades de mejora, 100% en el navegador
+- Nombre sincronizado con cibershield.io: "Diagnóstico de Seguridad con IA", aclarando que esta edición no incluye el análisis ejecutivo con IA de la versión completa
+- `public/questions.json` como fuente única de preguntas, pesos, mapeos y recomendaciones
+- Tests del motor de scoring (`npm test`) y GitHub Action que los corre en cada PR
+- `wrangler.jsonc` y `public/_headers` para publicar en Cloudflare con cabeceras de seguridad
+- `CONTRIBUTING.md`, plantillas de issues y de pull request
+
+### Corregido
+- a4 (mínimo privilegio) y c4 (BYOD): PR.AA-06 → PR.AA-05. PR.AA-06 es acceso físico
+- b1–b4 (backups): mapeados a PR.DS-11, la subcategoría específica de copias de seguridad; b3 suma RC.RP-03
+- d3 (cifrado): ISO A.8.10 (borrado) → A.8.24 (uso de criptografía); NIST suma PR.DS-02
+- `docs/scoring-engine.md`: cada dominio pesa 16,7% del score global, no 12–20%
+- Se quitaron dos estadísticas sin fuente
+- Reorganización de `docs/` (carpeta duplicada `docs/docs/`) y eliminación de `images/banner.png` vacío
+
+### Cambiado
+- `.gitignore`: permite la edición comunitaria y sigue bloqueando credenciales, backend y datos de clientes
+- `LICENSE`: la licencia MIT ahora cubre también el código de la edición comunitaria
+
 ## [1.0.0] — 2026-03-12
 
 ### Lanzamiento Inicial
@@ -46,4 +68,4 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ---
 
-> Cada entrada refleja cambios en la metodología y capacidades de la plataforma, no en el código fuente.
+> Cada entrada refleja cambios en la metodología, la edición comunitaria y las capacidades de la plataforma.

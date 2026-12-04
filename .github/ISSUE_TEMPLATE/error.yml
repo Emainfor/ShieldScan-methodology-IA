@@ -1,0 +1,19 @@
+name: Error
+description: Algo no funciona o hay un dato incorrecto
+labels: ["bug"]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué pasa?
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo / dónde está
+      placeholder: "Archivo, línea o pasos en la edición comunitaria"
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador (si es de la edición comunitaria)

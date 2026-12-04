@@ -1,0 +1,114 @@
+{
+  "version": "1.1.0",
+  "answers": { "yes": 1.0, "partial": 0.5, "no": 0.0 },
+  "levels": [
+    { "min": 0,  "max": 30,  "id": "inicial",       "label": "INICIAL",        "risk": "Crítico — riesgos activos explotables", "action": "Esta semana" },
+    { "min": 31, "max": 55,  "id": "en-desarrollo", "label": "EN DESARROLLO",  "risk": "Alto — brechas significativas",          "action": "Este mes" },
+    { "min": 56, "max": 75,  "id": "gestionado",    "label": "GESTIONADO",     "risk": "Medio — requiere formalización",        "action": "Este trimestre" },
+    { "min": 76, "max": 100, "id": "optimizado",    "label": "OPTIMIZADO",     "risk": "Bajo — mejora continua",                "action": "Continuo" }
+  ],
+  "domains": [
+    {
+      "id": "ACC", "name": "Control de Accesos", "icon": "🔑",
+      "questions": [
+        { "id": "a1", "text": "¿Cada persona usa contraseñas únicas para cada sistema?", "weight": 2,
+          "nist": "PR.AA-01", "iso": "A.5.17", "cobit": "DSS05.04",
+          "recommendation": "Adoptar un gestor de contraseñas para el equipo y prohibir contraseñas compartidas o reutilizadas." },
+        { "id": "a2", "text": "¿Tienen MFA (doble factor) en el correo y los sistemas críticos?", "weight": 3,
+          "nist": "PR.AA-03", "iso": "A.8.5", "cobit": "DSS05.04",
+          "recommendation": "Activar MFA primero en el correo, después en banca, ERP y accesos remotos." },
+        { "id": "a3", "text": "¿Existe un proceso formal para quitar accesos cuando alguien se va o cambia de puesto?", "weight": 2,
+          "nist": "PR.AA-05", "iso": "A.5.18", "cobit": "DSS05.04",
+          "recommendation": "Armar una checklist de baja de usuarios (correo, sistemas, VPN, llaves) y usarla el mismo día de la salida." },
+        { "id": "a4", "text": "¿Cada persona tiene solo los permisos que necesita para su trabajo (mínimo privilegio)?", "weight": 2,
+          "nist": "PR.AA-05", "iso": "A.8.3", "cobit": "DSS05.04",
+          "recommendation": "Revisar quién es administrador y quitar privilegios que no sean necesarios para el día a día." }
+      ]
+    },
+    {
+      "id": "BKP", "name": "Copias de Seguridad", "icon": "💾",
+      "questions": [
+        { "id": "b1", "text": "¿Hacen copias de seguridad automáticas y periódicas?", "weight": 3,
+          "nist": "PR.DS-11", "iso": "A.8.13", "cobit": "DSS04.07",
+          "recommendation": "Programar copias automáticas diarias de la información crítica." },
+        { "id": "b2", "text": "¿Las copias se guardan en una ubicación separada (otra sede o la nube)?", "weight": 3,
+          "nist": "PR.DS-11", "iso": "A.8.13", "cobit": "DSS04.07",
+          "recommendation": "Aplicar la regla 3-2-1: tres copias, dos medios distintos, una fuera de la oficina." },
+        { "id": "b3", "text": "¿Prueban periódicamente que las copias se pueden restaurar?", "weight": 2,
+          "nist": "PR.DS-11 · RC.RP-03", "iso": "A.5.29", "cobit": "DSS04.08",
+          "recommendation": "Hacer una prueba de restauración al menos cada tres meses y anotar el resultado." },
+        { "id": "b4", "text": "¿Alguna copia está protegida contra ransomware (desconectada o inmutable)?", "weight": 2,
+          "nist": "PR.DS-11", "iso": "A.5.30", "cobit": "DSS04.07",
+          "recommendation": "Mantener una copia desconectada de la red o con inmutabilidad activada." }
+      ]
+    },
+    {
+      "id": "RED", "name": "Seguridad de Red", "icon": "🌐",
+      "questions": [
+        { "id": "r1", "text": "¿Tienen un firewall activo y configurado?", "weight": 2,
+          "nist": "PR.IR-01", "iso": "A.8.20", "cobit": "DSS05.02",
+          "recommendation": "Verificar que el firewall del router o perimetral esté activo y bloquee accesos entrantes innecesarios." },
+        { "id": "r2", "text": "¿La red Wi-Fi de empleados está separada de la de visitantes?", "weight": 2,
+          "nist": "PR.IR-01", "iso": "A.8.22", "cobit": "DSS05.02",
+          "recommendation": "Crear una red de invitados aislada de los equipos internos." },
+        { "id": "r3", "text": "¿El trabajo remoto se hace a través de una VPN u otro acceso seguro?", "weight": 2,
+          "nist": "PR.IR-01", "iso": "A.8.20", "cobit": "DSS05.02",
+          "recommendation": "Eliminar escritorios remotos expuestos a internet y usar VPN con MFA." },
+        { "id": "r4", "text": "¿Los routers y dispositivos de red están actualizados?", "weight": 1,
+          "nist": "PR.PS-01", "iso": "A.8.9", "cobit": "DSS05.03",
+          "recommendation": "Actualizar el firmware de routers y cambiar las contraseñas de fábrica." }
+      ]
+    },
+    {
+      "id": "PAR", "name": "Actualizaciones", "icon": "🔄",
+      "questions": [
+        { "id": "p1", "text": "¿Los sistemas operativos se actualizan automáticamente?", "weight": 2,
+          "nist": "PR.PS-01", "iso": "A.8.8", "cobit": "BAI06.01",
+          "recommendation": "Activar las actualizaciones automáticas en todos los equipos." },
+        { "id": "p2", "text": "¿Todos los equipos tienen antivirus/EDR activo y actualizado?", "weight": 3,
+          "nist": "PR.PS-02", "iso": "A.8.7", "cobit": "DSS05.01",
+          "recommendation": "Instalar una solución antimalware en cada equipo y verificar que reciba actualizaciones." },
+        { "id": "p3", "text": "¿Las aplicaciones de negocio están actualizadas?", "weight": 2,
+          "nist": "PR.PS-01", "iso": "A.8.8", "cobit": "BAI06.01",
+          "recommendation": "Inventariar las aplicaciones y quitar las que ya no tienen soporte." },
+        { "id": "p4", "text": "¿Hay una persona responsable de verificar que se apliquen los parches?", "weight": 1,
+          "nist": "GV.RR-02", "iso": "A.8.8", "cobit": "DSS03.01",
+          "recommendation": "Designar un responsable y una revisión mensual de actualizaciones pendientes." }
+      ]
+    },
+    {
+      "id": "DAT", "name": "Protección de Datos", "icon": "📋",
+      "questions": [
+        { "id": "d1", "text": "¿Saben qué datos personales guardan y dónde están?", "weight": 3,
+          "nist": "ID.AM-07", "iso": "A.5.33", "cobit": "APO01.06",
+          "recommendation": "Armar un inventario simple: qué datos personales, dónde se guardan, quién accede." },
+        { "id": "d2", "text": "¿Tienen política de privacidad y aviso conforme a la Ley 25.326?", "weight": 2,
+          "nist": "GV.PO-01", "iso": "A.5.34", "cobit": "DSS06.06",
+          "recommendation": "Publicar una política de privacidad e informar a los titulares cómo ejercer sus derechos." },
+        { "id": "d3", "text": "¿Los datos sensibles están cifrados, guardados y en tránsito?", "weight": 2,
+          "nist": "PR.DS-01 · PR.DS-02", "iso": "A.8.24", "cobit": "DSS05.06",
+          "recommendation": "Cifrar discos de notebooks y usar siempre conexiones HTTPS/TLS." },
+        { "id": "d4", "text": "¿Tienen un plan de respuesta ante una filtración de datos?", "weight": 2,
+          "nist": "RS.MA-01", "iso": "A.5.26", "cobit": "DSS02.01",
+          "recommendation": "Escribir un plan de una página: a quién avisar, cómo contener y cómo documentar." }
+      ]
+    },
+    {
+      "id": "PER", "name": "Concientización", "icon": "👥",
+      "questions": [
+        { "id": "c1", "text": "¿El personal recibió capacitación para detectar phishing?", "weight": 2,
+          "nist": "PR.AT-01", "iso": "A.6.3", "cobit": "APO07.03",
+          "recommendation": "Hacer una charla corta anual y ejercicios de phishing simulado." },
+        { "id": "c2", "text": "¿Tienen una política de seguridad documentada?", "weight": 1,
+          "nist": "GV.PO-01", "iso": "A.5.1", "cobit": "APO01.03",
+          "recommendation": "Redactar una política breve de uso aceptable y hacerla firmar." },
+        { "id": "c3", "text": "¿El personal sabe qué hacer y a quién avisar ante un incidente?", "weight": 2,
+          "nist": "RS.CO-02", "iso": "A.6.8", "cobit": "DSS02.01",
+          "recommendation": "Definir un canal único para reportar incidentes y difundirlo." },
+        { "id": "c4", "text": "¿Hay reglas para el uso de dispositivos personales (BYOD)?", "weight": 1,
+          "nist": "PR.AA-05", "iso": "A.8.1", "cobit": "DSS05.03",
+          "recommendation": "Definir qué se puede hacer desde celulares personales y exigir bloqueo de pantalla." }
+      ]
+    }
+  ]
+}

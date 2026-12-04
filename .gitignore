@@ -1,20 +1,27 @@
 # CiberShield — .gitignore
-# NUNCA subir código fuente ni credenciales
+# Este repo publica la METODOLOGÍA y la EDICIÓN COMUNITARIA (public/).
+# El código de producción de cibershield.io NO va acá.
 
-# Código fuente (PRIVADO)
+# Código de producción / backend privado (por si se copia por error)
 *.php
-*.html
-*.css
-*.js
+private/
+cs-admin/
+backend/
+PHPMailer/
+vendor/
 
-# Credenciales
+# Credenciales y secretos — NUNCA
 .env
 .env.*
 *.key
 *.pem
 *.crt
+*.p12
 config.json
 credentials.*
+secrets.*
+*system-prompt*
+*system_prompt*
 
 # Servidor
 .htaccess
@@ -23,21 +30,21 @@ credentials.*
 *.tmp
 *.swp
 
-# Datos
-*.json
+# Datos de clientes / leads — NUNCA
 leads_data/
+leads*.json
 *.csv
+*.sqlite
+*.db
 
-# Dependencias
+# Dependencias y builds
 node_modules/
-vendor/
-PHPMailer/
+.wrangler/
+dist/
 
-# OS
+# OS / IDE
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# IDE
 .vscode/
 .idea/

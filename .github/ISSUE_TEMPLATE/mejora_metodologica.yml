@@ -1,0 +1,34 @@
+name: Mejora metodológica
+description: Proponer cambios en preguntas, pesos o mapeo a marcos
+labels: ["metodología"]
+body:
+  - type: dropdown
+    id: dominio
+    attributes:
+      label: Dominio afectado
+      options:
+        - Control de Accesos
+        - Copias de Seguridad
+        - Seguridad de Red
+        - Actualizaciones
+        - Protección de Datos
+        - Concientización
+        - General / varios
+    validations:
+      required: true
+  - type: input
+    id: pregunta
+    attributes:
+      label: ID de pregunta (si aplica)
+      placeholder: "ej: a4"
+  - type: textarea
+    id: cambio
+    attributes:
+      label: ¿Qué cambiarías y por qué?
+    validations:
+      required: true
+  - type: textarea
+    id: referencia
+    attributes:
+      label: Referencia normativa o fuente
+      placeholder: "ej: NIST CSF 2.0 PR.AA-05, ISO 27001:2022 A.8.3, link a la fuente"
