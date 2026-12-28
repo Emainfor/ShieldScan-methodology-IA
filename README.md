@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/21eb807a-306d-4eb5-906b-8ef54d8f5d48" alt="CiberShield" width="700"/>
+  <img src="images/banner.webp" alt="CiberShield — Diagnóstico de Seguridad con IA, motor ShieldScan" width="100%"/>
 </p>
 
 <h1 align="center">Diagnóstico de Seguridad con IA</h1>
@@ -63,6 +63,11 @@ En cibershield.io esta herramienta se llama **"Diagnóstico de Seguridad con IA"
 | Análisis ejecutivo con IA por sector y región | — | ✅ |
 | Informe por email | — | ✅ |
 
+<p align="center">
+  <img src="images/edicion-comunitaria.webp" alt="Resultado de ejemplo en la edición comunitaria: score, nivel de madurez, puntaje por dominio y prioridades de mejora" width="720"/><br/>
+  <sub>Resultado con respuestas de ejemplo.</sub>
+</p>
+
 ### Probarla localmente
 
 ```bash
@@ -80,21 +85,11 @@ El repo incluye [`wrangler.jsonc`](wrangler.jsonc) apuntando a `public/`. Con el
 
 ## Dominios Evaluados
 
-```
-┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
-│  🔑 Control de Accesos  │  💾 Copias de Seguridad │  🌐 Seguridad de Red   │
-│  Contraseñas, MFA,      │  Backups automáticos,   │  Firewall, WiFi,       │
-│  revocación, privilegio │  externos, restore,     │  VPN, actualización    │
-│  mínimo                 │  anti-ransomware        │  de dispositivos       │
-│  Peso máximo: 9         │  Peso máximo: 10        │  Peso máximo: 7        │
-├─────────────────────────┼─────────────────────────┼─────────────────────────┤
-│  🔄 Actualizaciones     │  📋 Protección de Datos │  👥 Concientización    │
-│  Parches OS, antivirus/ │  Mapeo datos, política  │  Phishing, política    │
-│  EDR, apps de negocio,  │  privacidad, cifrado,   │  documentada, BYOD,    │
-│  responsable definido   │  plan de brecha         │  respuesta a incid.    │
-│  Peso máximo: 8         │  Peso máximo: 9         │  Peso máximo: 6        │
-└─────────────────────────┴─────────────────────────┴─────────────────────────┘
-```
+<p align="center">
+  <img src="images/dominios.webp" alt="Los 6 dominios y sus 24 controles, con el peso de cada uno. Peso máximo: Control de Accesos 9, Copias de Seguridad 10, Seguridad de Red 7, Actualizaciones 8, Protección de Datos 9, Concientización 6" width="100%"/>
+</p>
+
+El ancho de cada barra es el peso del control: 1, 2 o 3 (crítico, en dorado). El detalle está en la [matriz de preguntas](#matriz-de-preguntas).
 
 ---
 

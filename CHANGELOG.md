@@ -4,6 +4,16 @@ Todos los cambios notables del Diagnóstico de Seguridad con IA (motor ShieldSca
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.1.2] — 2026-12-28
+
+### Cambiado
+- Logo nuevo de CiberShield en el README y en la edición comunitaria (encabezado e ícono de pestaña)
+- El diagrama de dominios en texto pasa a ser una imagen con los 24 controles y sus pesos
+
+### Agregado
+- `images/`: banner, mapa de dominios, captura de la edición comunitaria y logo en vectores
+- `public/social.png`: vista previa al compartir el enlace
+
 ## [1.1.1] — 2026-12-04
 
 ### Cambiado
