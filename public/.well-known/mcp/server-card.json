@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.cibershield/diagnostico-seguridad",
+  "title": "Diagnóstico de Seguridad — CiberShield",
+  "version": "1.2.0",
+  "description": "Autodiagnóstico de ciberseguridad para PyMEs: 24 preguntas, score 0 a 100 y brechas.",
+  "websiteUrl": "https://cibershield.io/",
+  "repository": {
+    "url": "https://github.com/Emainfor/ShieldScan-methodology-IA",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://shieldscan-methodology-ia.contacto-4c7.workers.dev/mcp",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ],
+  "serverInfo": {
+    "name": "io.cibershield/diagnostico-seguridad",
+    "title": "Diagnóstico de Seguridad — CiberShield",
+    "version": "1.2.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://shieldscan-methodology-ia.contacto-4c7.workers.dev/mcp"
+  },
+  "endpoint": "https://shieldscan-methodology-ia.contacto-4c7.workers.dev/mcp",
+  "capabilities": { "tools": {} },
+  "authentication": { "required": false }
+}

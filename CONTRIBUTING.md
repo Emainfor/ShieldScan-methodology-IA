@@ -19,7 +19,8 @@
 public/questions.json   ← preguntas, pesos, mapeos y recomendaciones (fuente única)
 public/scoring.js       ← fórmula de cálculo (igual a docs/scoring-engine.md)
 public/index.html       ← interfaz de la edición comunitaria
-tests/                  ← tests del motor de scoring
+src/worker.mjs          ← servidor MCP (/mcp)
+tests/                  ← tests del motor de scoring y del servidor MCP
 docs/                   ← documentación de la metodología
 ```
 
@@ -51,7 +52,7 @@ Abrí `http://localhost:3000` (o el puerto que indique). Abrir `index.html` con 
 ## Reglas del proyecto
 
 - **Cero trackers.** Nada de analytics, píxeles, fuentes externas ni CDNs.
-- **Sin envío de datos.** La edición comunitaria calcula todo en el navegador.
+- **Sin envío de datos.** La edición comunitaria calcula todo en el navegador. La única excepción es el servidor MCP (`/mcp`), que recibe las respuestas del agente, calcula y no guarda nada.
 - **Solo `textContent`**, nunca `innerHTML`, para mostrar contenido.
 - **Afirmaciones con fuente.** Si citás un porcentaje, incluí el link.
 - **Nunca subas** credenciales, API keys, datos de clientes ni código del backend de producción.

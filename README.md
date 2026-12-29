@@ -51,7 +51,7 @@ El assessment evalúa 6 dominios críticos de seguridad mapeados directamente a 
 En cibershield.io esta herramienta se llama **"Diagnóstico de Seguridad con IA"**. Este repositorio incluye una **versión funcional y abierta** del mismo cuestionario en [`public/`](public/): las 24 preguntas, el motor de scoring y un informe con prioridades de mejora — sin el análisis ejecutivo generado por IA, que sigue siendo parte de la versión completa.
 
 - **Probala en vivo:** [shieldscan-methodology-ia.contacto-4c7.workers.dev](https://shieldscan-methodology-ia.contacto-4c7.workers.dev)
-- Se ejecuta **100% en el navegador**: no envía ni guarda datos
+- El cuestionario web se ejecuta **100% en el navegador**: no envía ni guarda datos
 - **Sin dependencias**, sin trackers, sin CDNs
 - La fuente única de preguntas, pesos y mapeos es [`public/questions.json`](public/questions.json)
 - El cálculo ([`public/scoring.js`](public/scoring.js)) implementa la fórmula de [`docs/scoring-engine.md`](docs/scoring-engine.md) y está cubierto por tests
@@ -67,6 +67,15 @@ En cibershield.io esta herramienta se llama **"Diagnóstico de Seguridad con IA"
   <img src="images/edicion-comunitaria.webp" alt="Resultado de ejemplo en la edición comunitaria: score, nivel de madurez, puntaje por dominio y prioridades de mejora" width="720"/><br/>
   <sub>Resultado con respuestas de ejemplo.</sub>
 </p>
+
+### Usarla desde un agente de IA (MCP)
+
+El mismo Worker publica un servidor [MCP](https://modelcontextprotocol.io) sin autenticación en `https://shieldscan-methodology-ia.contacto-4c7.workers.dev/mcp` (Streamable HTTP):
+
+- `obtener_cuestionario`: las 24 preguntas con pesos, mapeos y recomendaciones
+- `calcular_madurez`: score global, por dominio y brechas priorizadas
+
+A diferencia del cuestionario web, acá las respuestas viajan al Worker para el cálculo. No se guardan ni se registran.
 
 ### Probarla localmente
 
