@@ -4,6 +4,15 @@ Todos los cambios notables del Diagnóstico de Seguridad con IA (motor ShieldSca
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.2.0] — 2026-12-29
+
+### Agregado
+- Servidor MCP en `/mcp` (`src/worker.mjs`) para que un agente de IA obtenga el cuestionario y calcule el score. No guarda las respuestas
+- MCP Server Card en `/.well-known/mcp/server-card.json`
+
+### Cambiado
+- Los tests requieren Node 20.10 o superior
+
 ## [1.1.2] — 2026-12-28
 
 ### Cambiado

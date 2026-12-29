@@ -3,8 +3,11 @@
   // Nombre real confirmado por el bot de Cloudflare en el PR #1 (Workers Builds: shieldscan-methodology-ia).
   "name": "shieldscan-methodology-ia",
   "compatibility_date": "2026-12-01",
+  // Solo atiende /mcp (servidor MCP); el resto son archivos estáticos.
+  "main": "src/worker.mjs",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   // Pedido por Cloudflare para mantener el dashboard sincronizado con el repo.
   "observability": {
